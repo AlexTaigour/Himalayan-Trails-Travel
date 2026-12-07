@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himalayan Trails Travel — Pokhara, Chitwan &amp; Everest Tours from Janakpur</title>
+<meta name="description" content="Himalayan Trails Travel, Janakpur — guided tour packages to Pokhara, Chitwan and the Everest region. Demo website. All prices are SAMPLE prices.">
+<style>
+/* ============================================================
+   DESIGN TOKENS — Lesson 1: one primary in 10 shades,
+   one neutral scale, semantic colours, tokens only.
+   Primary: Sky (500 = #0EA5E9). Accent: adventure orange.
+   ============================================================ */
+:root{
+  --primary-50:#f0f9ff; --primary-100:#e0f2fe; --primary-200:#bae6fd;
+  --primary-300:#7dd3fc; --primary-400:#38bdf8; --primary-500:#0ea5e9;
+  --primary-600:#0284c7; --primary-700:#0369a1; --primary-800:#075985;
+  --primary-900:#0c4a6e;
+  --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0;
+  --neutral-300:#cbd5e1; --neutral-400:#94a3b8; --neutral-500:#64748b;
+  --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b;
+  --neutral-900:#0f172a;
+  --accent-100:#ffedd5; --accent-500:#ea580c; --accent-700:#c2410c;
+  --success-100:#dcfce7; --success-500:#16a34a; --success-700:#15803d;
+  --error-100:#fee2e2; --error-500:#dc2626; --error-700:#b91c1c;
+  --bg:var(--primary-50); --surface:#ffffff; --text:var(--primary-900);
+  --text-body:var(--neutral-700); --muted:var(--neutral-600);
+  --border:var(--primary-200); --radius:14px;
+  --font:"Noto Sans Thai","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 10px 30px rgba(12,74,110,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:1rem}
+img,svg{display:block;max-width:100%}
+a{color:var(--primary-700)}
+:focus-visible{outline:3px solid var(--primary-500);outline-offset:2px;border-radius:4px}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;color:var(--text);letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700)}
+.section{padding:72px 0}
+.section-head{max-width:640px;margin-bottom:40px}
+.section-head h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:.4rem 0 .6rem}
+.section-head p{color:var(--text-body)}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.wordmark{font-size:1.35rem;font-weight:700;color:var(--primary-900);text-decoration:none;letter-spacing:-.02em;line-height:1.1}
+.wordmark span{color:var(--primary-600)}
+.wordmark .peak{display:inline-block;color:var(--accent-700);font-weight:700}
+nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--neutral-700);font-weight:500;font-size:.95rem}
+nav a:hover{background:var(--primary-100);color:var(--primary-800)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-family:var(--font);font-weight:700;font-size:.98rem;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent-700);color:#fff;box-shadow:0 6px 16px rgba(194,65,12,.28)}
+.btn-primary:hover{background:#9a3412}
+.btn-ghost{background:transparent;color:var(--primary-800);border:2px solid var(--primary-300)}
+.btn-ghost:hover{background:var(--primary-100)}
+.btn svg{flex:none}
+
+/* ---------- Hero: ONE focal point (Lesson 6) ---------- */
+.hero{padding:64px 0 56px;background:linear-gradient(180deg,var(--primary-50) 0%,var(--primary-100) 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.4rem);margin:.5rem 0 1rem}
+.hero h1 em{font-style:italic;color:var(--primary-600)}
+.hero p.lede{font-size:1.13rem;color:var(--text-body);max-width:34rem;margin-bottom:1.6rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.hero-visual{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-visual svg{width:100%;height:auto}
+
+/* ---------- Proof strip ---------- */
+.proof{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:28px 0;text-align:center}
+.proof b{display:block;font-size:clamp(1.5rem,4vw,2rem);color:var(--primary-700);line-height:1.1}
+.proof span{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Packages ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 14px rgba(12,74,110,.06);display:flex;flex-direction:column}
+.card-art{height:170px;position:relative}
+.card-art svg{width:100%;height:100%}
+.card-art .tag{position:absolute;top:14px;left:14px;background:var(--accent-700);color:#fff;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.3rem;margin-bottom:6px}
+.card-body .meta{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.card-body ul{list-style:none;margin-bottom:20px}
+.card-body li{display:flex;gap:10px;padding:5px 0;color:var(--text-body);font-size:.97rem}
+.card-body li svg{flex:none;margin-top:4px;color:var(--success-700)}
+.price{margin-top:auto;padding-top:16px;border-top:1px solid var(--neutral-200);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price b{font-size:1.45rem;color:var(--primary-800)}
+.price small{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
+.price .sample{font-size:.78rem;font-weight:700;color:var(--accent-700);background:var(--accent-100);padding:3px 9px;border-radius:999px}
+
+/* ---------- Why us ---------- */
+.why{background:var(--primary-900);color:#fff}
+.why h2,.why .eyebrow{color:#fff}
+.why .eyebrow{color:var(--primary-300)}
+.why .section-head p{color:var(--primary-200)}
+.why-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.why-item{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.25);border-radius:var(--radius);padding:24px}
+.why-item .icon{width:52px;height:52px;border-radius:14px;background:var(--primary-500);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.why-item h3{color:#fff;font-size:1.15rem;margin-bottom:6px}
+.why-item p{color:var(--primary-200);font-size:.96rem}
+
+/* ---------- How it works ---------- */
+.steps{display:grid;grid-template-columns:1fr;gap:20px;counter-reset:step}
+.step{display:flex;gap:18px}
+.step-num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--primary-100);color:var(--primary-700);font-weight:700;font-size:1.2rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--primary-300)}
+.step h3{font-size:1.12rem;margin-bottom:4px}
+.step p{color:var(--text-body);font-size:.97rem}
+
+/* ---------- Testimonial ---------- */
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);max-width:760px;margin:0 auto}
+.quote blockquote{font-size:1.25rem;line-height:1.5;color:var(--primary-900);font-weight:500;margin-bottom:18px}
+.quote .stars{color:var(--accent-500);letter-spacing:2px;margin-bottom:10px}
+.quote cite{font-style:normal;color:var(--muted);font-size:.95rem}
+.quote cite b{color:var(--text)}
+
+/* ---------- Booking form ---------- */
+.booking{background:var(--primary-100)}
+.form-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:28px;max-width:680px;margin:0 auto;border:1px solid var(--border)}
+.form-grid{display:grid;grid-template-columns:1fr;gap:16px}
+label{font-weight:600;font-size:.93rem;display:block;margin-bottom:6px;color:var(--text)}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--neutral-300);border-radius:10px;font-family:var(--font);font-size:1rem;color:var(--text);background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--primary-500);outline:3px solid var(--primary-200)}
+textarea{min-height:110px;resize:vertical}
+.form-note{font-size:.88rem;color:var(--muted);margin-top:14px}
+.form-success{display:none;background:var(--success-100);border:1px solid var(--success-500);color:var(--success-700);border-radius:10px;padding:14px 16px;margin-top:16px;font-weight:600}
+
+/* ---------- Contact / footer ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:32px}
+.contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.contact-item .icon{flex:none;width:44px;height:44px;border-radius:12px;background:var(--primary-100);display:flex;align-items:center;justify-content:center;color:var(--primary-700)}
+.contact-item h3{font-size:1.02rem}
+.contact-item p{color:var(--text-body)}
+footer{background:var(--neutral-900);color:var(--neutral-300);padding:40px 0 28px}
+footer .wordmark{color:#fff}
+footer p{font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:24px}
+footer a{color:var(--primary-300);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.footer-bottom{border-top:1px solid var(--neutral-800);padding-top:20px;font-size:.85rem;color:var(--neutral-400)}
+
+/* ---------- Responsive ---------- */
+@media (min-width:640px){
+  .proof-grid{grid-template-columns:repeat(4,1fr)}
+  .form-grid.two{grid-template-columns:1fr 1fr}
+}
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (min-width:1024px){
+  .section{padding:88px 0}
+  .why-grid{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <!-- Lesson 7: the word IS the logo — bold wordmark, one detail (the peak in "Trails") -->
+    <a class="wordmark" href="#top">Himalayan <span>Trails</span> <span class="peak">Travel</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#tours">Tours</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO — Lesson 6: one focal point, headline = the real offer -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Janakpur &middot; Pokhara &middot; Chitwan &middot; Everest</p>
+        <h1 id="hero-title">Guided Himalayan tours from Janakpur — <em>from NPR 18,000</em></h1>
+        <p class="lede">Small-group treks and family tours across Nepal, planned by local guides who know every trail. Transport, stays and permits handled for you — just pack a bag.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#tours">See tour packages
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#book">Plan my trip</a>
+        </div>
+        <p class="hero-note">Demo website — all prices shown are SAMPLE prices for illustration only.</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Illustration of Himalayan peaks at sunrise with a winding trail">
+        <svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#e0f2fe"/><stop offset="1" stop-color="#ffedd5"/>
+            </linearGradient>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0369a1"/><stop offset="1" stop-color="#7dd3fc"/>
+            </linearGradient>
+            <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c4a6e"/><stop offset="1" stop-color="#075985"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="460" fill="url(#sky)"/>
+          <circle cx="470" cy="96" r="44" fill="#fde68a"/>
+          <circle cx="470" cy="96" r="70" fill="#fde68a" opacity=".25"/>
+          <path d="M0 300 L130 130 L230 260 L330 90 L470 300 L600 210 L600 460 L0 460 Z" fill="url(#far)" opacity=".85"/>
+          <path d="M330 90 L380 165 L350 165 L410 250 L330 250 L300 200 L315 165 Z" fill="#ffffff" opacity=".9"/>
+          <path d="M130 130 L165 185 L140 185 L185 250 L130 250 L105 195 L122 180 Z" fill="#ffffff" opacity=".85"/>
+          <path d="M0 460 L0 340 L120 260 L220 360 L340 290 L470 380 L600 320 L600 460 Z" fill="url(#near)"/>
+          <path d="M120 260 L150 300 L128 300 L168 350 L120 350 L96 305 L112 292 Z" fill="#e0f2fe" opacity=".8"/>
+          <path d="M300 460 C 340 420, 380 400, 420 380 C 450 366, 480 350, 510 330" fill="none" stroke="#ffedd5" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 14"/>
+          <g fill="#c2410c"><circle cx="510" cy="330" r="7"/><circle cx="520" cy="322" r="4"/></g>
+          <g font-family="sans-serif" font-size="15" fill="#0c4a6e" font-weight="700">
+            <text x="24" y="440">Everest region</text>
+            <text x="24" y="418" font-size="12" fill="#475569" font-weight="400">8,848 m &middot; guided treks, all seasons</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF — credible averages, right after the hero -->
+  <section class="proof" aria-label="Why travellers choose us">
+    <div class="container proof-grid">
+      <div><b>1,200+</b><span>travellers guided in 2025</span></div>
+      <div><b>4.8 / 5</b><span>average traveller rating</span></div>
+      <div><b>40+</b><span>trips run every year</span></div>
+      <div><b>100%</b><span>licensed local guides</span></div>
+    </div>
+  </section>
+
+  <!-- TOURS -->
+  <section class="section" id="tours" aria-labelledby="tours-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Tour packages</p>
+        <h2 id="tours-title">Three journeys, one easy booking</h2>
+        <p>Every package includes transport from Janakpur, stays, a licensed guide and permits. Prices below are <strong>SAMPLE prices</strong> for this demo website — final quotes are confirmed when you enquire.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-art" role="img" aria-label="Illustration of Pokhara lakeside with mountains behind">
+            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="400" height="170" fill="#7dd3fc"/>
+              <circle cx="330" cy="34" r="20" fill="#fde68a"/>
+              <path d="M0 110 L90 40 L160 110 L240 30 L330 110 L400 70 L400 170 L0 170 Z" fill="#0369a1"/>
+              <path d="M240 30 L268 72 L246 72 L282 110 L240 110 L222 76 L236 62 Z" fill="#fff" opacity=".9"/>
+              <rect y="118" width="400" height="52" fill="#0ea5e9"/>
+              <path d="M0 132 Q 50 124 100 132 T 200 132 T 300 132 T 400 132" fill="none" stroke="#e0f2fe" stroke-width="3"/>
+              <path d="M0 148 Q 50 142 100 148 T 200 148 T 300 148 T 400 148" fill="none" stroke="#bae6fd" stroke-width="3"/>
+            </svg>
+            <span class="tag">Most popular</span>
+          </div>
+          <div class="card-body">
+            <h3>Pokhara Lakeside Escape</h3>
+            <p class="meta">3 days &middot; 2 nights &middot; Best Oct – Apr</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Phewa Lake boating &amp; sunrise at Sarangkot</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Hotel stay + breakfast included</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Private vehicle from Janakpur</li>
+            </ul>
+            <div class="price">
+              <div><b>NPR 28,500</b><small>per person &middot; group of 4+</small></div>
+              <span class="sample">SAMPLE price</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art" role="img" aria-label="Illustration of Chitwan jungle with a rhino silhouette">
+            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="400" height="170" fill="#bae6fd"/>
+              <circle cx="60" cy="36" r="22" fill="#fde68a"/>
+              <path d="M0 120 L400 120 L400 170 L0 170 Z" fill="#15803d"/>
+              <path d="M40 120 L40 70 M40 70 L20 50 M40 70 L60 52 M40 90 L18 78 M40 90 L62 76" stroke="#166534" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M330 120 L330 66 M330 66 L306 46 M330 66 L354 48 M330 88 L306 76 M330 88 L354 74" stroke="#166534" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <ellipse cx="200" cy="128" rx="46" ry="20" fill="#334155"/>
+              <circle cx="238" cy="118" r="13" fill="#334155"/>
+              <path d="M248 112 l10 -8 -3 10 Z" fill="#334155"/>
+              <circle cx="242" cy="115" r="2" fill="#fff"/>
+              <path d="M160 146 q20 -6 40 0 M180 152 q20 -6 40 0" stroke="#166534" stroke-width="3" fill="none"/>
+            </svg>
+            <span class="tag">Family friendly</span>
+          </div>
+          <div class="card-body">
+            <h3>Chitwan Jungle Safari</h3>
+            <p class="meta">2 days &middot; 1 night &middot; Best Nov – Mar</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Jeep safari + guided jungle walk</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tharu cultural evening &amp; dinner</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Park entry &amp; resort stay included</li>
+            </ul>
+            <div class="price">
+              <div><b>NPR 18,000</b><small>per person &middot; group of 4+</small></div>
+              <span class="sample">SAMPLE price</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art" role="img" aria-label="Illustration of Everest Base Camp trail with prayer flags">
+            <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="400" height="170" fill="#e0f2fe"/>
+              <path d="M0 130 L110 30 L190 130 L280 20 L400 130 L400 170 L0 170 Z" fill="#075985"/>
+              <path d="M280 20 L312 66 L288 66 L330 122 L280 122 L258 72 L274 52 Z" fill="#fff" opacity=".92"/>
+              <path d="M110 30 L136 66 L118 66 L150 110 L110 110 L92 68 L106 52 Z" fill="#fff" opacity=".85"/>
+              <path d="M60 60 L340 60" stroke="#475569" stroke-width="2"/>
+              <g><path d="M90 60 l10 16 10 -16 Z" fill="#ea580c"/><path d="M120 60 l10 16 10 -16 Z" fill="#0284c7"/><path d="M150 60 l10 16 10 -16 Z" fill="#16a34a"/><path d="M270 60 l10 16 10 -16 Z" fill="#ea580c"/><path d="M300 60 l10 16 10 -16 Z" fill="#0284c7"/></g>
+              <path d="M0 150 L400 150 L400 170 L0 170 Z" fill="#0c4a6e"/>
+            </svg>
+            <span class="tag">Adventure</span>
+          </div>
+          <div class="card-body">
+            <h3>Everest Base Camp Trek</h3>
+            <p class="meta">12 days &middot; 11 nights &middot; Best Mar – May, Sep – Nov</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Lukla flight, Namche &amp; Kala Patthar</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Teahouse stays, guide + porter included</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>All permits &amp; acclimatisation days</li>
+            </ul>
+            <div class="price">
+              <div><b>NPR 185,000</b><small>per person &middot; min. 2 travellers</small></div>
+              <span class="sample">SAMPLE price</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why" id="why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why travel with us</p>
+        <h2 id="why-title">Local guides. Honest prices. No surprises.</h2>
+        <p>We are a small Janakpur team, not a call centre. The person who plans your trip is the person who travels with you.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Local knowledge</h3>
+          <p>Our guides grew up on these trails. They know the weather, the shortcuts and the teahouses worth stopping at.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+          <h3>Licensed &amp; insured</h3>
+          <p>Every guide is licensed and every trip is covered. Safety briefings and first-aid kits on every departure.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M15.5 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Small groups only</h3>
+          <p>Maximum 10 travellers per group, so the pace fits everyone and nobody waits around in a crowd.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>One clear price</h3>
+          <p>Transport, stays, permits and guide fees in a single quote. No hidden add-ons after you book.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From enquiry to trail in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num" aria-hidden="true">1</div><div><h3>Tell us your dates</h3><p>Send an enquiry below or call us. Tell us where you want to go and when.</p></div></div>
+        <div class="step"><div class="step-num" aria-hidden="true">2</div><div><h3>Get your plan</h3><p>We reply within one working day with a day-by-day plan and a final price.</p></div></div>
+        <div class="step"><div class="step-num" aria-hidden="true">3</div><div><h3>Confirm your seat</h3><p>Pay a small advance to lock your dates. The balance is due before departure.</p></div></div>
+        <div class="step"><div class="step-num" aria-hidden="true">4</div><div><h3>Pack and go</h3><p>Meet your guide in Janakpur, or at the trailhead. We handle everything else.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="section" style="padding-top:0" aria-label="Traveller review">
+    <div class="container">
+      <div class="quote">
+        <div class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>&ldquo;Our Pokhara trip was planned in two days and everything ran exactly as promised. Our guide knew the best sunrise spot in Sarangkot — worth waking up for.&rdquo;</blockquote>
+        <cite><b>Rita Sharma</b> &middot; Pokhara Lakeside Escape, March 2026 &middot; Sample testimonial for demo</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING ENQUIRY -->
+  <section class="section booking" id="book" aria-labelledby="book-title">
+    <div class="container">
+      <div class="form-card">
+        <p class="eyebrow">Booking enquiry</p>
+        <h2 id="book-title" style="font-size:1.7rem;margin:.4rem 0 .4rem">Plan my trip</h2>
+        <p style="color:var(--text-body);margin-bottom:24px">Tell us what you have in mind. We reply within one working day with a plan and a confirmed price.</p>
+        <form id="enquiry-form" novalidate>
+          <div class="form-grid two">
+            <div>
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div>
+              <label for="f-phone">Phone / WhatsApp</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98XXXXXXXX">
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:16px">
+            <div>
+              <label for="f-tour">Which tour?</label>
+              <select id="f-tour" name="tour" required>
+                <option value="" selected>Choose a tour</option>
+                <option>Pokhara Lakeside Escape — 3 days</option>
+                <option>Chitwan Jungle Safari — 2 days</option>
+                <option>Everest Base Camp Trek — 12 days</option>
+                <option>Something custom — tell us below</option>
+              </select>
+            </div>
+            <div class="form-grid two">
+              <div>
+                <label for="f-date">Preferred start date</label>
+                <input id="f-date" name="date" type="date">
+              </div>
+              <div>
+                <label for="f-people">Travellers</label>
+                <input id="f-people" name="people" type="number" min="1" max="20" value="2">
+              </div>
+            </div>
+            <div>
+              <label for="f-msg">Anything else? (optional)</label>
+              <textarea id="f-msg" name="message" placeholder="e.g. travelling with kids, need a private vehicle, dietary needs…"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%;justify-content:center">Send enquiry</button>
+          <p class="form-note">Demo form — enquiries are not sent anywhere. We will never share your details.</p>
+          <p class="form-success" id="form-success" role="status">Thank you! Your enquiry has been noted (demo). We would reply within one working day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" style="font-size:1.7rem;margin:.4rem 0 1rem">Visit us in Janakpur</h2>
+        <div class="contact-item">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><h3>Office</h3><p>Ramanand Chowk, Janakpurdham, Madhesh Province, Nepal</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h3>Phone / WhatsApp</h3><p>98XXXXXXXX (sample number for demo)</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <div><h3>Email</h3><p>hello@himalayantrails.example (sample address for demo)</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Opening hours</p>
+        <h2 style="font-size:1.7rem;margin:.4rem 0 1rem">When to reach us</h2>
+        <p style="color:var(--text-body);margin-bottom:8px"><strong>Sun – Fri:</strong> 9:00 AM – 6:00 PM</p>
+        <p style="color:var(--text-body);margin-bottom:8px"><strong>Saturday:</strong> 10:00 AM – 2:00 PM</p>
+        <p style="color:var(--text-body)">On trek days the office phone is answered by our on-call team. For urgent help during a trip, your guide is always reachable.</p>
+        <p style="margin-top:20px"><a class="btn btn-primary" href="#book">Send an enquiry</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="#top">Himalayan <span>Trails</span> <span class="peak">Travel</span></a>
+        <p style="margin-top:12px">Guided tours across Nepal, from Janakpur to the Everest region. Small groups, local guides, one clear price.</p>
+      </div>
+      <div>
+        <p style="color:#fff;font-weight:700;margin-bottom:10px">Tours</p>
+        <p><a href="#tours">Pokhara Lakeside Escape</a></p>
+        <p><a href="#tours">Chitwan Jungle Safari</a></p>
+        <p><a href="#tours">Everest Base Camp Trek</a></p>
+      </div>
+      <div>
+        <p style="color:#fff;font-weight:700;margin-bottom:10px">Company</p>
+        <p><a href="#why">Why travel with us</a></p>
+        <p><a href="#how">How it works</a></p>
+        <p><a href="#book">Booking enquiry</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Himalayan Trails Travel, Janakpur — demo website. All prices, phone numbers and testimonials are SAMPLE content for demonstration only. Built by Taigra Nexus Labs.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('enquiry-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  document.getElementById('form-success').style.display = 'block';
+  form.querySelector('button[type="submit"]').disabled = true;
+});
+</script>
+</body>
+</html>
