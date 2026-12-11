@@ -67,6 +67,9 @@ nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
 nav li{flex:none}
 nav a{display:block;padding:var(--s1) var(--s2);border-radius:var(--s1);text-decoration:none;color:var(--neutral-700);font-weight:500;font-size:.95rem;white-space:nowrap}
 nav a:hover{background:var(--primary-100);color:var(--primary-800)}
+.menu-btn{display:none;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--primary-300);border-radius:999px;padding:9px 13px;font-family:var(--font);font-weight:700;font-size:.92rem;color:var(--primary-800);cursor:pointer}
+.menu-btn svg{flex:none}
+.menu-btn:hover{background:var(--primary-100)}
 .btn{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s2) var(--s3);border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-family:var(--font);font-weight:700;font-size:.98rem;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn-primary{background:var(--accent-700);color:#fff;box-shadow:0 6px 16px rgba(194,65,12,.28)}
@@ -75,53 +78,69 @@ nav a:hover{background:var(--primary-100);color:var(--primary-800)}
 .btn-ghost:hover{background:var(--primary-100)}
 .btn svg{flex:none}
 
-/* ---------- Hero: scroll hero, real photo, one focal point ----------
-   Layout 1 : 1.618 — text column 1fr, photo column 1.618fr. */
-.hero{position:relative;padding:var(--s6) 0 var(--s5);overflow:hidden;background:var(--primary-50)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center}
-.hero-grid>*{min-width:0}
-.hero h1{font-size:var(--fs-h1);margin:var(--s2) 0 var(--s3)}
-.hero h1 em{font-style:italic;color:var(--primary-600)}
-.hero p.lede{font-size:1.13rem;color:var(--text-body);max-width:34rem;margin-bottom:var(--s3)}
+/* ---------- Hero: Winzy 05 (lesson 13) — dark photo headline,
+   small carousel card, traveller avatar stack. Full-bleed photo
+   background; one headline; no pin, so no pin-length limit applies.
+   Layout 1 : 1.618 — copy column 1.618fr, carousel card 1fr. */
+.hero{position:relative;overflow:hidden;background:var(--primary-900);color:#fff}
+.hero-bg{position:absolute;inset:-40px 0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,47,73,.88) 0%,rgba(8,47,73,.62) 46%,rgba(8,47,73,.28) 78%,rgba(8,47,73,.45) 100%)}
+.hero-inner{position:relative;padding-top:var(--s6);padding-bottom:var(--s6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center}
+.hero-inner>*{min-width:0}
+.hero .eyebrow{color:var(--primary-300)}
+.hero h1{font-size:var(--fs-h1);margin:var(--s2) 0 var(--s3);color:#fff}
+.hero h1 em{font-style:italic;color:var(--primary-300)}
+.hero p.lede{font-size:1.13rem;color:rgba(255,255,255,.92);max-width:34rem;margin-bottom:var(--s3)}
 .hero-cta{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
-.hero-note{margin-top:var(--s2);font-size:.88rem;color:var(--muted)}
-.hero-visual{border-radius:var(--s3);overflow:hidden;box-shadow:var(--shadow);position:relative;aspect-ratio:2352/1008;min-height:261px}
-.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 38%;will-change:transform}
-.hero-visual figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(12,74,110,.82);color:#fff;font-size:.85rem;padding:var(--s1) var(--s2);border-radius:var(--s1)}
-.scroll-cue{position:absolute;left:50%;bottom:var(--s3);transform:translateX(-50%);color:var(--primary-700);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:rgba(255,255,255,.85);border:1px solid var(--border);border-radius:999px;padding:var(--s1) var(--s3)}
-.scroll-cue:hover{background:#fff}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero-note{margin-top:var(--s2);font-size:.88rem;color:rgba(255,255,255,.75)}
+/* Traveller avatar stack — initial-letter circles (no traveller
+   photos available; initials stand for the four named sample
+   travellers in the testimonials: Rita, Bikash, Anita, Sanjay). */
+.avatar-stack{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s4)}
+.avatars{display:flex;flex:none}
+.avatars span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;margin-left:-8px}
+.avatars span:first-child{margin-left:0}
+.avatars .av-1{background:var(--primary-500)}
+.avatars .av-2{background:var(--accent-500)}
+.avatars .av-3{background:var(--primary-700)}
+.avatars .av-4{background:var(--primary-600)}
+.avatar-stack p{font-size:.92rem;color:rgba(255,255,255,.92)}
+.avatar-stack p b{color:#fff}
+/* Small carousel card — one featured destination at a time. */
+.hero-card{background:rgba(12,74,110,.72);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(6px);cursor:pointer;text-align:left;color:#fff;padding:0;font-family:var(--font);width:100%}
+.hero-card img{width:100%;height:180px;object-fit:cover;display:block}
+.hero-card-body{display:block;padding:var(--s2) var(--s3) var(--s3)}
+.hero-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+.hero-card-top b{font-size:1.05rem}
+.hero-card-count{font-size:.85rem;color:rgba(255,255,255,.85);white-space:nowrap}
+.hero-card-sub{display:block;font-size:.88rem;color:rgba(255,255,255,.8);margin-top:2px}
+.hero-card-bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:var(--s2);overflow:hidden}
+.hero-card-bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
+.hero-card:hover{border-color:rgba(255,255,255,.6)}
+/* Rotating "Explore more" badge — one small motion detail (desktop only). */
+.orbit-badge{position:absolute;right:var(--s5);bottom:var(--s5);width:110px;height:110px;display:none;align-items:center;justify-content:center;color:#fff;text-decoration:none;z-index:3}
+.orbit-badge svg.ring-text{position:absolute;inset:0;animation:spin 24s linear infinite}
+.orbit-badge svg.ring-text text{fill:#fff;font-size:11.5px;letter-spacing:2.5px;font-weight:700;text-transform:uppercase}
+.orbit-badge .orbit-arrow{font-size:1.4rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;left:50%;bottom:var(--s3);transform:translateX(-50%);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:rgba(12,74,110,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:var(--s1) var(--s3);z-index:3;white-space:nowrap}
+.scroll-cue:hover{background:rgba(12,74,110,.9)}
 
-/* ---------- Spin Ring Stats (calm) ----------
-   Five figure cards on a plain CSS-3D ring. Quiet 1px borders,
-   muted sky tones, no halos, no glowing rings. One number
-   (the ring position) drives every card. */
-.ring-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:var(--s5) 0 var(--s4);overflow:hidden}
-.ring-head{text-align:center;max-width:42rem;margin:0 auto var(--s4)}
-.ring-head h2{font-size:clamp(1.625rem,4vw,2.625rem)}
-.ring-head p{color:var(--text-body);margin-top:var(--s2)}
-.ring-stage{perspective:1200px;height:300px;position:relative;--ring-r:330px}
-.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.61,.21,1)}
-.ring-card{position:absolute;width:261px;left:-130px;top:-110px;min-height:220px;background:linear-gradient(135deg,var(--tone-a),var(--tone-b));border:1px solid var(--border);border-radius:var(--radius);padding:var(--s3);text-align:center;box-shadow:0 8px 21px rgba(12,74,110,.08);backface-visibility:hidden;transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--ring-r))}
-.ring-card .ring-num{font-size:var(--fs-h2);font-weight:700;color:var(--primary-800);line-height:1.1}
-.ring-card .ring-label{font-size:.95rem;color:var(--text-body);margin-top:var(--s1)}
-.ring-card .ring-chart{margin-top:var(--s2);height:34px;display:flex;align-items:flex-end;justify-content:center;gap:5px}
-.ring-card .ring-chart span{display:block;width:8px;background:var(--primary-400);border-radius:4px 4px 0 0;opacity:.55}
-.ring-card.is-front{border-color:var(--primary-400)}
-.ring-card.is-front .ring-chart span{opacity:1;animation:chartgrow .6s ease both}
-.ring-card.is-front .ring-chart span:nth-child(2){animation-delay:.08s}
-.ring-card.is-front .ring-chart span:nth-child(3){animation-delay:.16s}
-.ring-card.is-front .ring-chart span:nth-child(4){animation-delay:.24s}
-.ring-card.is-front .ring-chart span:nth-child(5){animation-delay:.32s}
-@keyframes chartgrow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-.ring-card[data-tone="1"]{--tone-a:#f0f9ff;--tone-b:#e0f2fe}
-.ring-card[data-tone="2"]{--tone-a:#e0f2fe;--tone-b:#bae6fd}
-.ring-card[data-tone="3"]{--tone-a:#f0f9ff;--tone-b:#bae6fd}
-.ring-card[data-tone="4"]{--tone-a:#e0f2fe;--tone-b:#f0f9ff}
-.ring-card[data-tone="5"]{--tone-a:#bae6fd;--tone-b:#e0f2fe}
-.ring-controls{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin-top:var(--s2)}
-.ring-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--primary-300);background:#fff;color:var(--primary-700);font-size:1.25rem;cursor:pointer;line-height:1}
-.ring-btn:hover{background:var(--primary-100)}
-.ring-hint{font-size:.88rem;color:var(--muted)}
+/* ---------- Journey route — one road, three journeys ----------
+   Replaces the old rotating-figures section: journey-led and travel-specific,
+   not a numbers band. A line with a photo chip at each stop. */
+.journey{background:var(--surface);border-bottom:1px solid var(--border)}
+.route{position:relative;display:grid;grid-template-columns:1fr;gap:var(--s4);margin-top:var(--s4)}
+.route::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--primary-200)}
+.route-stop{position:relative;display:flex;gap:var(--s3);align-items:flex-start}
+.route-dot{flex:none;width:55px;height:55px;border-radius:50%;overflow:hidden;border:3px solid var(--primary-300);background:var(--primary-100);z-index:1}
+.route-dot img{width:100%;height:100%;object-fit:cover}
+.route-stop h3{font-size:1.25rem}
+.route-stop p{color:var(--text-body);font-size:.97rem;margin-top:4px}
+.route-meta{font-size:.88rem;color:var(--primary-700);font-weight:700;margin-top:6px}
 
 /* ---------- Tours ---------- */
 .cards{display:grid;grid-template-columns:1fr;gap:var(--s3)}
@@ -161,36 +180,37 @@ nav a:hover{background:var(--primary-100);color:var(--primary-800)}
 .arc-dots button{width:13px;height:13px;border-radius:50%;border:0;background:var(--primary-300);cursor:pointer;padding:0}
 .arc-dots button[aria-current="true"]{background:var(--accent-700)}
 
-/* ---------- Bento grid (why us) ----------
-   Columns 1 : 1.618; photo cell spans two rows. */
+/* ---------- Why us — "On the trail with us": one photo + numbered
+   reasons, 1 : 1.618. Not a bento grid (used on the other sites). */
 .why{background:var(--primary-900);color:#fff}
 .why h2,.why .eyebrow{color:#fff}
 .why .eyebrow{color:var(--primary-300)}
 .why .section-head p{color:var(--primary-200)}
-.bento{display:grid;grid-template-columns:1fr;gap:var(--s3)}
-.bento-cell{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.25);border-radius:var(--radius);padding:var(--s3)}
-.bento-cell h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
-.bento-cell p{color:var(--primary-200);font-size:.96rem}
-.bento-photo{padding:0;overflow:hidden;position:relative;min-height:261px}
-.bento-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.bento-photo .bento-caption{position:absolute;left:0;right:0;bottom:0;padding:var(--s3);background:linear-gradient(180deg,transparent,rgba(12,74,110,.88))}
-.bento-photo .bento-caption h3{color:#fff}
-.bento-photo .bento-caption p{color:var(--primary-100)}
-.bento-cell .icon{width:52px;height:52px;border-radius:var(--s2);background:var(--primary-500);display:flex;align-items:center;justify-content:center;margin-bottom:var(--s3)}
+.trail{display:grid;grid-template-columns:1fr;gap:var(--s4);align-items:start}
+.trail-photo{border-radius:var(--radius);overflow:hidden;position:relative;min-height:261px;box-shadow:var(--shadow)}
+.trail-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.trail-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:var(--s3);background:linear-gradient(180deg,transparent,rgba(12,74,110,.88));color:#fff}
+.trail-photo figcaption b{display:block;font-size:1.1rem}
+.trail-photo figcaption span{font-size:.9rem;color:var(--primary-100)}
+.trail-list{list-style:none;display:grid;gap:var(--s3)}
+.trail-list li{display:flex;gap:var(--s3)}
+.trail-num{flex:none;width:55px;height:55px;border-radius:50%;border:2px solid var(--primary-400);color:var(--primary-300);font-weight:700;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+.trail-list h3{color:#fff;font-size:1.25rem;margin-bottom:4px}
+.trail-list p{color:var(--primary-200);font-size:.96rem}
 
-/* ---------- How it works ---------- */
-.steps{display:grid;grid-template-columns:1fr;gap:var(--s3)}
-.step{display:flex;gap:var(--s3)}
-.step-num{flex:none;width:55px;height:55px;border-radius:50%;background:var(--primary-100);color:var(--primary-700);font-weight:700;font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--primary-300)}
-.step h3{font-size:1.25rem;margin-bottom:4px}
-.step p{color:var(--text-body);font-size:.97rem}
+/* ---------- A day on the trail — sample trek-day timeline ----------
+   Replaces the 4-step process grid: journey-led, not a process grid. */
+.day{position:relative;max-width:42rem;margin-top:var(--s4)}
+.day::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--primary-200)}
+.day-item{position:relative;display:flex;gap:var(--s3);padding-bottom:var(--s4)}
+.day-item:last-child{padding-bottom:0}
+.day-time{flex:none;width:55px;height:55px;border-radius:50%;background:var(--primary-100);border:2px solid var(--primary-300);color:var(--primary-700);font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;text-align:center;z-index:1;line-height:1.2}
+.day-item h3{font-size:1.25rem;margin-bottom:4px}
+.day-item p{color:var(--text-body);font-size:.97rem}
 
-/* ---------- Testimonials: the ONE marquee ---------- */
-.marquee-wrap{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.marquee-track{display:flex;gap:var(--s3);width:max-content;animation:marquee 38s linear infinite}
-.marquee-wrap:hover .marquee-track{animation-play-state:paused}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.quote-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--s3);box-shadow:var(--shadow);width:340px;flex:none}
+/* ---------- Testimonials — static grid (no auto-scrolling strip) ---------- */
+.quotes{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.quote-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--s3);box-shadow:var(--shadow)}
 .quote-card .stars{color:var(--accent-500);letter-spacing:2px;margin-bottom:10px}
 .quote-card blockquote{font-size:1.05rem;line-height:1.5;color:var(--primary-900);font-weight:500;margin-bottom:var(--s2)}
 .quote-card cite{font-style:normal;color:var(--muted);font-size:.9rem}
@@ -241,31 +261,36 @@ footer a:hover{text-decoration:underline}
 
 /* ---------- Responsive ---------- */
 @media (max-width:767px){
-  nav ul{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+  .menu-btn{display:inline-flex}
+  .header-inner{flex-wrap:nowrap}
+  header nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 13px 21px rgba(12,74,110,.12);display:none}
+  header nav.open{display:block}
+  header nav ul{flex-direction:column;gap:2px;padding:8px var(--s3) var(--s2)}
+  header nav a{padding:var(--s2) var(--s1);font-size:1rem}
   .section{padding:var(--s5) 0}
   h2{font-size:clamp(1.625rem,7vw,2.625rem)}
   .hero h1{font-size:clamp(2.125rem,9vw,4.25rem)}
-  .hero-visual{min-height:210px}
-  .ring-stage{--ring-r:250px;height:280px}
-  .ring-card{width:220px;left:-110px;min-height:200px}
-  .scroll-cue{display:none}
+  .hero-inner{padding-top:var(--s5);padding-bottom:var(--s6)}
+  .hero-card img{height:160px}
 }
 @media (min-width:640px){
   .form-grid.two{grid-template-columns:1fr 1fr}
 }
 @media (min-width:768px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--s5)}
+  .hero-inner{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5)}
+  .route{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+  .route::before{left:0;right:0;top:27px;bottom:auto;height:2px;width:auto}
+  .route-stop{flex-direction:column;gap:var(--s2)}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .bento{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}
-  .bento-photo{grid-row:span 2}
-  .steps{grid-template-columns:repeat(2,1fr)}
+  .trail{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}
+  .quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .booking-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}
   .contact-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}
   .footer-grid{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr) minmax(0,1fr)}
 }
 @media (min-width:1024px){
   .section{padding:var(--s6) 0}
-  .steps{grid-template-columns:repeat(4,1fr)}
+  .orbit-badge{display:flex}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -280,12 +305,16 @@ footer a:hover{text-decoration:underline}
 <header>
   <div class="container header-inner">
     <a class="wordmark" href="#top">Himalayan <span>Trails</span> <span class="peak">Travel</span></a>
-    <nav aria-label="Main navigation">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
       <ul>
         <li><a href="#tours">Tours</a></li>
+        <li><a href="#journey">Journey</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#why">Why Us</a></li>
-        <li><a href="#how">How It Works</a></li>
         <li><a href="#book">Book</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -295,9 +324,13 @@ footer a:hover{text-decoration:underline}
 
 <main id="top">
 
-  <!-- HERO — scroll hero: one real photo, one focal point, headline = the real offer -->
+  <!-- HERO — Winzy 05 (lesson 13): dark photo headline, small carousel
+       card, traveller avatar stack (initial-letter circles — no
+       traveller photos available). One headline; no pin. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-grid">
+    <div class="hero-bg" aria-hidden="true"><img id="hero-img" src="img/hero.jpg" alt="" fetchpriority="high" width="2352" height="1008"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Janakpur &middot; Pokhara &middot; Chitwan &middot; Everest</p>
         <h1 id="hero-title">Guided Himalayan tours from Janakpur — <em>from NPR 18,000</em></h1>
@@ -309,55 +342,61 @@ footer a:hover{text-decoration:underline}
           <a class="btn btn-ghost" href="#book">Plan my trip</a>
         </div>
         <p class="hero-note">Demo website — all prices shown are SAMPLE prices for illustration only.</p>
+        <div class="avatar-stack">
+          <div class="avatars" aria-hidden="true"><span class="av-1">R</span><span class="av-2">B</span><span class="av-3">A</span><span class="av-4">S</span></div>
+          <p><b>1,200+ travellers</b> guided in 2025 &middot; &#9733; 4.8 average rating</p>
+        </div>
       </div>
-      <figure class="hero-visual">
-        <img id="hero-img" src="img/hero.jpg" alt="Trekkers on a hillside trail beneath snow-capped peaks glowing at sunrise" fetchpriority="high" width="2352" height="1008">
-        <figcaption>Annapurna sunrise trail — the walk that starts every great Nepal trip</figcaption>
-      </figure>
+      <button class="hero-card" id="hero-card" type="button" aria-label="Show next featured destination">
+        <img id="hero-card-img" src="img/pokhara.jpg" alt="Colourful boats on Phewa Lake with Machhapuchhre reflected in the water" width="1920" height="1280">
+        <span class="hero-card-body">
+          <span class="hero-card-top"><b id="hero-card-name">Pokhara — Phewa Lake</b><span class="hero-card-count" id="hero-card-count">01 / 03</span></span>
+          <span class="hero-card-sub" id="hero-card-sub">3 days &middot; 2 nights &middot; from NPR 28,500</span>
+          <span class="hero-card-bar" aria-hidden="true"><i id="hero-card-bar"></i></span>
+        </span>
+      </button>
     </div>
-    <a class="scroll-cue" href="#tours">Scroll ↓</a>
+    <a class="orbit-badge" href="#tours" aria-label="Explore more — see tour packages">
+      <svg class="ring-text" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orbit-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#orbit-circle">Explore more &#183; Explore more &#183; </textPath></text></svg>
+      <span class="orbit-arrow" aria-hidden="true">&darr;</span>
+    </a>
+    <a class="scroll-cue" href="#tours">Scroll &darr;</a>
   </section>
 
-  <!-- SPIN RING STATS — the calm stats section (5 figure cards on a CSS-3D ring) -->
-  <section class="ring-section" aria-labelledby="stats-title">
-    <div class="container ring-head reveal">
-      <p class="eyebrow">Why travellers choose us</p>
-      <h2 id="stats-title">Trips, by the numbers</h2>
-      <p>Drag the ring, use the arrows, or let it turn on its own. Each card is a real, averaged figure from our seasons on the trail.</p>
-    </div>
-    <div class="ring-stage" id="ring-stage">
-      <div class="ring" id="ring" role="list" aria-label="Trip statistics">
-        <article class="ring-card" data-tone="1" data-i="0" role="listitem">
-          <p class="ring-num"><span class="count" data-target="1200" data-suffix="+">0</span></p>
-          <p class="ring-label">travellers guided in 2025</p>
-          <div class="ring-chart" aria-hidden="true"><span style="height:13px"></span><span style="height:21px"></span><span style="height:18px"></span><span style="height:26px"></span><span style="height:34px"></span></div>
-        </article>
-        <article class="ring-card" data-tone="2" data-i="1" role="listitem">
-          <p class="ring-num"><span class="count" data-target="4.8" data-decimals="1">0</span> / 5</p>
-          <p class="ring-label">average traveller rating</p>
-          <div class="ring-chart" aria-hidden="true"><span style="height:21px"></span><span style="height:26px"></span><span style="height:24px"></span><span style="height:30px"></span><span style="height:34px"></span></div>
-        </article>
-        <article class="ring-card" data-tone="3" data-i="2" role="listitem">
-          <p class="ring-num"><span class="count" data-target="40" data-suffix="+">0</span></p>
-          <p class="ring-label">trips run every year</p>
-          <div class="ring-chart" aria-hidden="true"><span style="height:10px"></span><span style="height:18px"></span><span style="height:21px"></span><span style="height:28px"></span><span style="height:34px"></span></div>
-        </article>
-        <article class="ring-card" data-tone="4" data-i="3" role="listitem">
-          <p class="ring-num"><span class="count" data-target="100" data-suffix="%">0</span></p>
-          <p class="ring-label">licensed local guides</p>
-          <div class="ring-chart" aria-hidden="true"><span style="height:34px"></span><span style="height:34px"></span><span style="height:34px"></span><span style="height:34px"></span><span style="height:34px"></span></div>
-        </article>
-        <article class="ring-card" data-tone="5" data-i="4" role="listitem">
-          <p class="ring-num">max <span class="count" data-target="10">0</span></p>
-          <p class="ring-label">travellers per group — never a crowd</p>
-          <div class="ring-chart" aria-hidden="true"><span style="height:34px"></span><span style="height:28px"></span><span style="height:21px"></span><span style="height:16px"></span><span style="height:13px"></span></div>
-        </article>
+  <!-- JOURNEY ROUTE — one road, three journeys (replaces the old numbers section) -->
+  <section class="section journey" id="journey" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The journey</p>
+        <h2 id="journey-title">One road out of Janakpur, three ways to travel it</h2>
+        <p>Every trip starts at our Janakpur office and ends back home with stories. 40+ departures a year — or tell us your own route and we will build a custom trip around it.</p>
       </div>
-    </div>
-    <div class="ring-controls">
-      <button class="ring-btn" id="ring-prev" type="button" aria-label="Previous statistic">‹</button>
-      <p class="ring-hint">Drag the ring or use the arrows — it also turns on its own</p>
-      <button class="ring-btn" id="ring-next" type="button" aria-label="Next statistic">›</button>
+      <div class="route">
+        <div class="route-stop reveal">
+          <div class="route-dot"><img src="img/pokhara.jpg" alt="" loading="lazy" width="1920" height="1280"></div>
+          <div>
+            <h3>Pokhara</h3>
+            <p>Lakeside slow days — boats on Phewa Lake, sunrise at Sarangkot, cafes and mountain air.</p>
+            <p class="route-meta">3 days &middot; 2 nights &middot; from NPR 28,500</p>
+          </div>
+        </div>
+        <div class="route-stop reveal">
+          <div class="route-dot"><img src="img/chitwan.jpg" alt="" loading="lazy" width="1920" height="1280"></div>
+          <div>
+            <h3>Chitwan</h3>
+            <p>Jungle mornings — rhinos in the tall grass, a jeep safari and a Tharu evening by the fire.</p>
+            <p class="route-meta">2 days &middot; 1 night &middot; from NPR 18,000</p>
+          </div>
+        </div>
+        <div class="route-stop reveal">
+          <div class="route-dot"><img src="img/ebc.jpg" alt="" loading="lazy" width="1920" height="1280"></div>
+          <div>
+            <h3>Everest Base Camp</h3>
+            <p>Twelve days on foot to the foot of the world — prayer flags, teahouses and Kala Patthar.</p>
+            <p class="route-meta">12 days &middot; 11 nights &middot; from NPR 185,000</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -492,7 +531,7 @@ footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <!-- WHY US — bento grid -->
+  <!-- WHY US — on the trail with us -->
   <section class="section why" id="why" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head reveal">
@@ -500,81 +539,89 @@ footer a:hover{text-decoration:underline}
         <h2 id="why-title">Local guides. Honest prices. No surprises.</h2>
         <p>We are a small Janakpur team, not a call centre. The person who plans your trip is the person who travels with you.</p>
       </div>
-      <div class="bento">
-        <div class="bento-cell bento-photo reveal">
+      <div class="trail">
+        <figure class="trail-photo reveal">
           <img src="img/lodge.jpg" alt="Trekkers drinking hot tea on a wooden teahouse terrace at dusk, snow peaks behind" loading="lazy" width="1920" height="1280">
-          <div class="bento-caption">
-            <h3>Teahouse stays, done properly</h3>
-            <p>Warm rooms, hot food and a guide who knows the owners by name.</p>
-          </div>
-        </div>
-        <div class="bento-cell reveal">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-          <h3>Local knowledge</h3>
-          <p>Our guides grew up on these trails. They know the weather, the shortcuts and the teahouses worth stopping at.</p>
-        </div>
-        <div class="bento-cell reveal">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
-          <h3>Licensed &amp; insured</h3>
-          <p>Every guide is licensed and every trip is covered. Safety briefings and first-aid kits on every departure.</p>
-        </div>
-        <div class="bento-cell reveal">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M15.5 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h3>Small groups only</h3>
-          <p>Maximum 10 travellers per group, so the pace fits everyone and nobody waits around in a crowd.</p>
-        </div>
-        <div class="bento-cell reveal">
-          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <h3>One clear price</h3>
-          <p>Transport, stays, permits and guide fees in a single quote. No hidden add-ons after you book.</p>
-        </div>
+          <figcaption><b>Teahouse stays, done properly</b><span>Warm rooms, hot food and a guide who knows the owners by name.</span></figcaption>
+        </figure>
+        <ol class="trail-list">
+          <li class="reveal">
+            <span class="trail-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Local knowledge</h3>
+              <p>Our guides grew up on these trails. They know the weather, the shortcuts and the teahouses worth stopping at.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="trail-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Licensed &amp; insured</h3>
+              <p>Every guide is licensed and every trip is covered. Safety briefings and first-aid kits on every departure.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="trail-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Small groups only</h3>
+              <p>Maximum 10 travellers per group, so the pace fits everyone and nobody waits around in a crowd.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="trail-num" aria-hidden="true">04</span>
+            <div>
+              <h3>One clear price</h3>
+              <p>Transport, stays, permits and guide fees in a single quote. No hidden add-ons after you book.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section" id="how" aria-labelledby="how-title">
+  <!-- A DAY ON THE TRAIL — sample trek-day timeline (replaces the 4-step process grid) -->
+  <section class="section" id="day" aria-labelledby="day-title">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title">From enquiry to trail in four steps</h2>
+        <p class="eyebrow">A day on the trail</p>
+        <h2 id="day-title">What a trek day actually feels like</h2>
+        <p>A sample day from the Everest Base Camp trek — every trip runs to the same unhurried rhythm.</p>
       </div>
-      <div class="steps">
-        <div class="step reveal"><div class="step-num" aria-hidden="true">1</div><div><h3>Tell us your dates</h3><p>Send an enquiry below or call us. Tell us where you want to go and when.</p></div></div>
-        <div class="step reveal"><div class="step-num" aria-hidden="true">2</div><div><h3>Get your plan</h3><p>We reply within one working day with a day-by-day plan and a final price.</p></div></div>
-        <div class="step reveal"><div class="step-num" aria-hidden="true">3</div><div><h3>Confirm your seat</h3><p>Pay a small advance to lock your dates. The balance is due before departure.</p></div></div>
-        <div class="step reveal"><div class="step-num" aria-hidden="true">4</div><div><h3>Pack and go</h3><p>Meet your guide in Janakpur, or at the trailhead. We handle everything else.</p></div></div>
+      <div class="day">
+        <div class="day-item reveal"><div class="day-time">05:30</div><div><h3>Wake to mountain sunrise</h3><p>Hot tea at your door while the peaks turn gold. No alarm-clock rush — the mountain is the alarm.</p></div></div>
+        <div class="day-item reveal"><div class="day-time">07:00</div><div><h3>Breakfast and pack</h3><p>Porridge, eggs and toast in the teahouse dining room. Porters take the heavy bags; you carry a day pack.</p></div></div>
+        <div class="day-item reveal"><div class="day-time">08:00</div><div><h3>Walk with your guide</h3><p>Four to five hours on the trail at your pace, with stops for photos, water and prayer-flag passes.</p></div></div>
+        <div class="day-item reveal"><div class="day-time">13:00</div><div><h3>Lunch at a teahouse</h3><p>Dal bhat or noodles halfway along the trail — the meal trekkers talk about for years.</p></div></div>
+        <div class="day-item reveal"><div class="day-time">16:00</div><div><h3>Arrive, tea and rest</h3><p>Reach the next village by mid-afternoon. Hot shower where available, then tea on the terrace.</p></div></div>
+        <div class="day-item reveal"><div class="day-time">19:00</div><div><h3>Dinner and tomorrow&rsquo;s plan</h3><p>Your guide briefs the next day&rsquo;s walk over dinner — distance, weather and what to expect.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- TESTIMONIALS — the ONE marquee on the page -->
-  <section class="section" style="padding-top:0" aria-labelledby="reviews-title">
+  <!-- TESTIMONIALS — static grid (auto-scrolling strip dropped) -->
+  <section class="section" aria-labelledby="reviews-title">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Traveller stories</p>
         <h2 id="reviews-title">What travellers say</h2>
         <p>Sample testimonials for this demo website.</p>
       </div>
-    </div>
-    <div class="marquee-wrap" aria-label="Traveller testimonials">
-      <div class="marquee-track" id="marquee-track">
-        <article class="quote-card">
+      <div class="quotes">
+        <article class="quote-card reveal">
           <div class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <blockquote>&ldquo;Our Pokhara trip was planned in two days and everything ran exactly as promised. Our guide knew the best sunrise spot in Sarangkot — worth waking up for.&rdquo;</blockquote>
           <cite><b>Rita Sharma</b> &middot; Pokhara Lakeside Escape &middot; Sample testimonial</cite>
         </article>
-        <article class="quote-card">
+        <article class="quote-card reveal">
           <div class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <blockquote>&ldquo;The kids still talk about the rhino we saw on the jeep safari. Easy pace, good food, and nobody rushed us once.&rdquo;</blockquote>
           <cite><b>Bikash Yadav</b> &middot; Chitwan Jungle Safari &middot; Sample testimonial</cite>
         </article>
-        <article class="quote-card">
+        <article class="quote-card reveal">
           <div class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <blockquote>&ldquo;Twelve days to base camp and our guide read the altitude days perfectly. I never once felt pushed beyond my pace.&rdquo;</blockquote>
           <cite><b>Anita Sah</b> &middot; Everest Base Camp Trek &middot; Sample testimonial</cite>
         </article>
-        <article class="quote-card">
+        <article class="quote-card reveal">
           <div class="stars" aria-label="Rated 4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
           <blockquote>&ldquo;One clear price, no surprises at the end. The teahouse evenings were the best part — tea, stories and mountain air.&rdquo;</blockquote>
           <cite><b>Sanjay Kumar</b> &middot; Pokhara Lakeside Escape &middot; Sample testimonial</cite>
@@ -699,7 +746,7 @@ footer a:hover{text-decoration:underline}
       <div>
         <p style="color:#fff;font-weight:700;margin-bottom:10px">Company</p>
         <p><a href="#why">Why travel with us</a></p>
-        <p><a href="#how">How it works</a></p>
+        <p><a href="#day">A day on the trail</a></p>
         <p><a href="#book">Booking enquiry</a></p>
         <p><a href="#contact">Contact</a></p>
       </div>
@@ -715,18 +762,28 @@ footer a:hover{text-decoration:underline}
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Scroll hero: photo follows the scroll ---------- */
+  /* ---------- Scroll hero: photo follows the scroll; scroll cue
+     fades out within the first 25% of the hero scroll ---------- */
   var heroImg = document.getElementById('hero-img');
   var heroSection = document.querySelector('.hero');
   var heroCopy = document.querySelector('.hero-copy');
+  var scrollCue = document.querySelector('.scroll-cue');
   var ticking = false;
   function onScroll() {
     if (reduceMotion || !heroImg || !heroSection) return;
     var rect = heroSection.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-    var progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
-    heroImg.style.transform = 'scale(' + (1.12 - progress * 0.12).toFixed(3) + ') translateY(' + (progress * 55).toFixed(1) + 'px)';
+    /* Progress of the hero's own scroll: 0 when the hero top reaches the
+       viewport top (below the sticky header), 1 when it has scrolled a
+       full hero-height past. The cue is gone by 25% of that journey. */
+    var progress = Math.min(1, Math.max(0, (window.scrollY - heroSection.offsetTop) / Math.max(1, rect.height)));
+    heroImg.style.transform = 'scale(' + (1.12 - progress * 0.10).toFixed(3) + ') translateY(' + (progress * 34).toFixed(1) + 'px)';
     if (heroCopy) heroCopy.style.opacity = String(1 - progress * 0.55);
+    if (scrollCue) {
+      var cueOpacity = Math.max(0, 1 - progress / 0.25);
+      scrollCue.style.opacity = cueOpacity.toFixed(2);
+      scrollCue.style.pointerEvents = cueOpacity <= 0 ? 'none' : '';
+    }
     ticking = false;
   }
   function requestScroll() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
@@ -747,91 +804,6 @@ footer a:hover{text-decoration:underline}
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* ---------- Count-up helper ---------- */
-  function formatNum(value, decimals) {
-    return decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-US');
-  }
-  function countUp(el) {
-    var target = parseFloat(el.getAttribute('data-target'));
-    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (reduceMotion) { el.textContent = formatNum(target, decimals) + suffix; return; }
-    var start = null, duration = 900;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / duration);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = formatNum(target * eased, decimals) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  /* ---------- Spin Ring Stats (calm): one number drives the ring ---------- */
-  var ring = document.getElementById('ring');
-  var ringStage = document.getElementById('ring-stage');
-  var ringCards = Array.prototype.slice.call(document.querySelectorAll('.ring-card'));
-  var ringPos = 0, ringTimer = null, ringFront = -1;
-  function ringFrontIndex() { return ((Math.round(ringPos) % 5) + 5) % 5; }
-  function renderRing() {
-    if (!ring) return;
-    ring.style.transform = 'rotateY(' + (-ringPos * 72) + 'deg)';
-    var front = ringFrontIndex();
-    ringCards.forEach(function (card, i) {
-      var isFront = (i === front);
-      card.classList.toggle('is-front', isFront);
-      card.setAttribute('aria-hidden', isFront ? 'false' : 'true');
-    });
-    if (front !== ringFront) {
-      ringFront = front;
-      var countEl = ringCards[front].querySelector('.count');
-      if (countEl) countUp(countEl);
-    }
-  }
-  function ringStep(dir) { ringPos += dir; renderRing(); restartRingAutoplay(); }
-  function startRingAutoplay() {
-    if (reduceMotion || ringTimer) return;
-    ringTimer = setInterval(function () { ringPos += 1; renderRing(); }, 4200);
-  }
-  function stopRingAutoplay() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } }
-  function restartRingAutoplay() { stopRingAutoplay(); startRingAutoplay(); }
-  if (ring) {
-    document.getElementById('ring-prev').addEventListener('click', function () { ringStep(-1); });
-    document.getElementById('ring-next').addEventListener('click', function () { ringStep(1); });
-    ringStage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); ringStep(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); ringStep(1); }
-    });
-    ringStage.setAttribute('tabindex', '0');
-    var rDrag = null;
-    ringStage.addEventListener('pointerdown', function (e) { rDrag = { x: e.clientX, moved: false }; stopRingAutoplay(); });
-    ringStage.addEventListener('pointermove', function (e) {
-      if (!rDrag) return;
-      var dx = e.clientX - rDrag.x;
-      if (Math.abs(dx) > 8) rDrag.moved = true;
-      ring.style.transition = 'none';
-      ring.style.transform = 'rotateY(' + (-(ringPos - dx / 220) * 72) + 'deg)';
-    });
-    function ringEndDrag(e) {
-      if (!rDrag) return;
-      var dx = e.clientX - rDrag.x;
-      ring.style.transition = '';
-      if (dx > 50) ringPos -= 1;
-      else if (dx < -50) ringPos += 1;
-      rDrag = null;
-      renderRing();
-      restartRingAutoplay();
-    }
-    ringStage.addEventListener('pointerup', ringEndDrag);
-    ringStage.addEventListener('pointercancel', function () { if (rDrag) { rDrag = null; ring.style.transition = ''; renderRing(); restartRingAutoplay(); } });
-    ringStage.addEventListener('mouseenter', stopRingAutoplay);
-    ringStage.addEventListener('mouseleave', startRingAutoplay);
-    ringStage.addEventListener('focusin', stopRingAutoplay);
-    ringStage.addEventListener('focusout', startRingAutoplay);
-    renderRing();
-    startRingAutoplay();
   }
 
   /* ---------- Arc Gallery (21st.dev id 5509, vanilla) ---------- */
@@ -893,13 +865,71 @@ footer a:hover{text-decoration:underline}
     renderArc();
   }
 
-  /* ---------- Testimonial marquee: duplicate the track for a seamless loop ---------- */
-  var track = document.getElementById('marquee-track');
-  if (track) {
-    var clone = track.innerHTML;
-    track.innerHTML = clone + clone;
-    var cards = track.querySelectorAll('.quote-card');
-    for (var ci = cards.length / 2; ci < cards.length; ci++) { cards[ci].setAttribute('aria-hidden', 'true'); }
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menu-btn');
+  var mainNav = document.getElementById('main-nav');
+  if (menuBtn && mainNav) {
+    menuBtn.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    mainNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mainNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  }
+
+  /* ---------- Hero carousel card (Winzy 05): one featured destination
+     at a time; tap the card to advance, auto-advances every 5s. ---------- */
+  var HERO_SLIDES = [
+    { img: 'img/pokhara.jpg', alt: 'Colourful boats on Phewa Lake with Machhapuchhre reflected in the water', name: 'Pokhara — Phewa Lake', sub: '3 days · 2 nights · from NPR 28,500' },
+    { img: 'img/chitwan.jpg', alt: 'One-horned rhino grazing in tall golden grass in Chitwan', name: 'Chitwan — Jungle Safari', sub: '2 days · 1 night · from NPR 18,000' },
+    { img: 'img/ebc.jpg', alt: 'Everest Base Camp trail beneath towering snow peaks', name: 'Everest Base Camp', sub: '12 days · 11 nights · from NPR 185,000' }
+  ];
+  var heroCard = document.getElementById('hero-card');
+  var heroCardImg = document.getElementById('hero-card-img');
+  var heroCardName = document.getElementById('hero-card-name');
+  var heroCardSub = document.getElementById('hero-card-sub');
+  var heroCardCount = document.getElementById('hero-card-count');
+  var heroCardBar = document.getElementById('hero-card-bar');
+  var heroIndex = 0, heroTimer = null, heroBarStart = 0;
+  var HERO_MS = 5000;
+  function renderHeroCard() {
+    var slide = HERO_SLIDES[heroIndex];
+    heroCardImg.src = slide.img;
+    heroCardImg.alt = slide.alt;
+    heroCardName.textContent = slide.name;
+    heroCardSub.textContent = slide.sub;
+    heroCardCount.textContent = '0' + (heroIndex + 1) + ' / 0' + HERO_SLIDES.length;
+    heroBarStart = Date.now();
+    if (heroCardBar) heroCardBar.style.width = '0%';
+  }
+  function heroCardStep() { heroIndex = (heroIndex + 1) % HERO_SLIDES.length; renderHeroCard(); }
+  function startHeroCard() {
+    if (reduceMotion || heroTimer) return;
+    heroTimer = setInterval(function () {
+      heroCardStep();
+    }, HERO_MS);
+    (function tickBar() {
+      if (!heroTimer) return;
+      var p = Math.min(1, (Date.now() - heroBarStart) / HERO_MS);
+      if (heroCardBar) heroCardBar.style.width = (p * 100).toFixed(1) + '%';
+      requestAnimationFrame(tickBar);
+    })();
+  }
+  function stopHeroCard() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+  if (heroCard) {
+    renderHeroCard();
+    heroCard.addEventListener('click', function () { stopHeroCard(); heroCardStep(); startHeroCard(); });
+    heroCard.addEventListener('mouseenter', stopHeroCard);
+    heroCard.addEventListener('mouseleave', startHeroCard);
+    heroCard.addEventListener('focusin', stopHeroCard);
+    heroCard.addEventListener('focusout', startHeroCard);
+    startHeroCard();
   }
 
   /* ---------- Booking form: live estimate (base price x travellers) ---------- */
